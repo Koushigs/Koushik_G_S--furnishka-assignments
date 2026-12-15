@@ -1,0 +1,91 @@
+{
+  "rule_version": "v1.0.0",
+  "effective_date": "2026-11-16",
+  "allowed_teams": [
+    "Service",
+    "Renewals",
+    "Win-back",
+    "Customer Success (Onboarding)",
+    "Account Management",
+    "Enterprise Sales",
+    "Inside Sales",
+    "Marketing Nurture",
+    "Reactivation"
+  ],
+  "priority_ranks": {
+    "High": 1,
+    "Medium": 2,
+    "Low": 3
+  },
+  "scoring": {
+    "weights": {
+      "web_visit": 2,
+      "email_open": 3,
+      "form_submit": 10,
+      "call": 15,
+      "meeting": 25,
+      "demo_request": 30
+    },
+    "decay_buckets": [
+      {"max_age_days": 30, "multiplier": 1.0},
+      {"max_age_days": 90, "multiplier": 0.75},
+      {"max_age_days": 180, "multiplier": 0.5},
+      {"max_age_days": 99999, "multiplier": 0.25}
+    ],
+    "max_score": 100.0
+  },
+  "thresholds": {
+    "mql_score": 25.0,
+    "sql_score": 60.0,
+    "sql_high_priority_score": 85.0,
+    "renewal_window_days": 60,
+    "renewal_urgent_days": 30,
+    "onboarding_days": 30,
+    "dormant_days": 90,
+    "enterprise_company_size": 500,
+    "enterprise_opp_amount": 50000.0,
+    "high_ltv_threshold": 50000.0
+  },
+  "normalization": {
+    "countries": {
+      "us": "United States",
+      "usa": "United States",
+      "united states": "United States",
+      "uk": "United Kingdom",
+      "united kingdom": "United Kingdom",
+      "in": "India",
+      "india": "India",
+      "germany": "Germany",
+      "de": "Germany",
+      "uae": "UAE",
+      "ae": "UAE"
+    },
+    "lead_statuses": {
+      "new": "New",
+      "working": "Working",
+      "qualified": "Qualified",
+      "converted": "Converted",
+      "lost": "Lost",
+      "disqualified": "Disqualified"
+    },
+    "opp_stages": {
+      "qualification": "Qualification",
+      "proposal": "Proposal",
+      "negotiation": "Negotiation",
+      "closed won": "Closed Won",
+      "closed lost": "Closed Lost"
+    },
+    "open_opp_stages": ["Qualification", "Proposal", "Negotiation"],
+    "ticket_statuses": {
+      "open": "Open",
+      "pending": "Pending",
+      "escalated": "Escalated",
+      "closed": "Closed"
+    },
+    "ticket_severities": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High"
+    }
+  }
+}
